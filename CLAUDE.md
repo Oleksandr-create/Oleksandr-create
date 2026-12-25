@@ -99,6 +99,8 @@ Telegram + email-ланцюжки, YouTube як воронка, курс «ШІ 
   (Taste Skill — сайти й лендинги без шаблонності), `emil-design-eng` і
   `review-animations` (Emil Kowalski — анімації та деталі інтерфейсу).
   Використовувати для сайту incon.com.ua, лендингів вебінарів, HTML-розсилок.
+  `cinetic` і `cinetic-studio` (leonxlnx/cinetic) — анімовані ролики на Remotion:
+  анонси вебінарів для Shorts/Instagram, промо курсів, моушн-графіка, анімований текст.
 - Impeccable (`pbakaus/impeccable`) додає автоматичні хуки — ставити лише в окремий
   репозиторій для сайту (напр. `incon-site`), коли користувач його створить.
 - Пошук скілів: дозволені skills.sh і www.skills.sh; якщо `npx skills find` нічого
