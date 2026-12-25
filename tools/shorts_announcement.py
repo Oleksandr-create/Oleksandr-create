@@ -28,12 +28,13 @@ def outback(x, s=1.4): x = clamp(x); return 1 + (s + 1) * (x - 1) ** 3 + s * (x 
 def lerp(a, b, x): return a + (b - a) * x
 
 # ---------- assets ----------
-def load_logo():
+def load_logo(rows=None):
     og = Image.open(os.path.join(ASSETS, "og.jpg")).convert("RGB")
     a = og.split()[1].point(lambda v: max(0, min(255, int((255 - v) * 255 / 223))))
-    a = a.crop(a.getbbox())
-    return a
+    if rows: a = a.crop((0, 0, a.width, rows))   # cut above "ІНФОРМ-КОНСАЛТИНГ"
+    return a.crop(a.getbbox())
 LOGO_A = load_logo()
+LOGO_MARK = load_logo(rows=487)   # elephants + INCON, readable at small sizes
 
 def circle_photo(d):
     ph = Image.open(os.path.join(ASSETS, "vel.jpg")).convert("RGB")
@@ -78,10 +79,11 @@ def aa_arc(layer, cx, cy, r, width, frac, color, alpha=1.0):
     col = Image.new("RGBA", m.size, color + (0,)); col.putalpha(m)
     layer.alpha_composite(col, (int(cx - m.width / 2), int(cy - m.height / 2)))
 
-def logo(layer, cx, cy, h, color, alpha):
+def logo(layer, cx, cy, h, color, alpha, mask=None):
     if alpha <= 0: return
-    w = int(LOGO_A.width * h / LOGO_A.height)
-    a = LOGO_A.resize((w, h), Image.LANCZOS).point(lambda v: int(v * clamp(alpha)))
+    mask = mask or LOGO_A
+    w = int(mask.width * h / mask.height)
+    a = mask.resize((w, h), Image.LANCZOS).point(lambda v: int(v * clamp(alpha)))
     c = Image.new("RGBA", (w, h), color + (0,)); c.putalpha(a)
     layer.alpha_composite(c, (int(cx - w / 2), int(cy - h / 2)))
 
@@ -212,6 +214,9 @@ def frame(t):
             L.alpha_composite(box, (int(W / 2 - pw / 2), 1110))
             text(L, "Реєстрація на incon.com.ua", font("InterDisplay-Bold.otf", 50), (W / 2, 1170), WHITE, p)
         logo(L, W / 2, 1390, 160, WHITE, ein(15.9))
+
+    # brand mark at the top for the whole film; hands over to the large sign-off logo at the end
+    logo(L, W / 2, 210, 112, WHITE, 1 - out3(prog(t, 15.7, 16.1)), mask=LOGO_MARK)
 
     img.alpha_composite(L)
     return img.convert("RGB")
